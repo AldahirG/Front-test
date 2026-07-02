@@ -1,0 +1,23 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.searchBar {
+  @include flex(row, center, flex-start, 10px);
+  margin: 0 20px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $color-border;
+  color: $color-text-muted;
+
+  input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $color-white;
+    font-size: $fs-md;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+  }
+}

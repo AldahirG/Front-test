@@ -1,0 +1,16 @@
+@use '../../styles/variables' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.message {
+  padding: 20px;
+  color: $color-text-secondary;
+  font-size: $fs-md;
+  text-align: center;
+}

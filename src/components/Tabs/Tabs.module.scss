@@ -1,0 +1,30 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.tabs {
+  @include flex(row, center, flex-start, 28px);
+  padding: 8px 20px 16px;
+}
+
+.tab {
+  font-size: $fs-md;
+  font-weight: 600;
+  color: $color-text-muted;
+  padding-bottom: 8px;
+  position: relative;
+
+  &.active {
+    color: $color-yellow;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: $color-yellow;
+      border-radius: 2px;
+    }
+  }
+}

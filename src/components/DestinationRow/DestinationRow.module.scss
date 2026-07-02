@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.row {
+  @include flex(row, flex-start, flex-start, 12px);
+  padding: 14px 0;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+}
+
+.icon {
+  @include flex(row, center, center);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: $color-yellow;
+  color: $color-black;
+  flex-shrink: 0;
+}
+
+.iconMuted {
+  background: $color-surface-alt;
+  color: $color-text-secondary;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-size: $fs-xs;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.city {
+  font-size: $fs-md;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.address {
+  font-size: $fs-xs;
+  color: $color-text-secondary;
+  @include truncate;
+}
+
+.status {
+  @include flex(row, center, flex-start, 6px);
+  font-size: $fs-xs;
+  color: $color-text-secondary;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $color-grey-dot;
+}
+
+.dotBlue {
+  background: $color-blue;
+}
+
+.dotGrey {
+  background: $color-grey-dot;
+}

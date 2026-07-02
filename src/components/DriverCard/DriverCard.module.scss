@@ -1,0 +1,33 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  padding: 24px 20px 20px;
+  margin-top: 16px;
+}
+
+.avatarWrap {
+  @include flex(row, center, center);
+  margin-bottom: 12px;
+}
+
+.time {
+  text-align: center;
+  font-size: $fs-xl;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.trackButton {
+  width: 100%;
+  background: $color-yellow;
+  color: $color-black;
+  font-weight: 700;
+  font-size: $fs-md;
+  padding: 15px;
+  border-radius: $radius-pill;
+  margin-top: 12px;
+}

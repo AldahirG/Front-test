@@ -1,0 +1,137 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.group {
+  padding: 0 20px 20px;
+}
+
+.orderTitle {
+  font-size: $fs-md;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: 16px;
+  border: 1px solid $color-border;
+}
+
+.typeRow {
+  @include flex(row, center, space-between);
+  margin-bottom: 14px;
+}
+
+.typeInfo {
+  @include flex(row, center, flex-start, 8px);
+}
+
+.typeIcon {
+  @include flex(row, center, center);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: $color-yellow;
+  color: $color-black;
+}
+
+.typeLabel {
+  font-size: $fs-sm;
+  font-weight: 700;
+  color: $color-white;
+}
+
+.status {
+  @include flex(row, center, flex-start, 6px);
+  font-size: $fs-xs;
+  color: $color-text-secondary;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $color-grey-dot;
+  flex-shrink: 0;
+}
+
+.dotBlue {
+  background: $color-blue;
+}
+
+.dotGrey {
+  background: $color-grey-dot;
+}
+
+.destinationRow {
+  @include flex(row, flex-start, space-between, 10px);
+  padding: 10px 0;
+
+  & + & {
+    border-top: 1px dashed $color-border;
+  }
+}
+
+.destIcon {
+  @include flex(row, center, center);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: $color-surface-alt;
+  color: $color-yellow;
+  flex-shrink: 0;
+}
+
+.destInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.destAddress {
+  font-size: $fs-sm;
+  font-weight: 600;
+  color: $color-white;
+  line-height: 1.35;
+}
+
+.destTime {
+  text-align: right;
+  font-size: $fs-xs;
+  color: $color-text-secondary;
+  flex-shrink: 0;
+
+  p:first-child {
+    color: $color-white;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+}
+
+.actions {
+  @include flex(row, center, flex-end, 10px);
+  margin-top: 14px;
+}
+
+.primaryButton {
+  @include flex(row, center, center, 6px);
+  background: $color-yellow;
+  color: $color-black;
+  font-weight: 700;
+  font-size: $fs-sm;
+  padding: 10px 18px;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+}
+
+.secondaryButton {
+  @include flex(row, center, center, 6px);
+  background: transparent;
+  color: $color-white;
+  font-weight: 700;
+  font-size: $fs-sm;
+  padding: 10px 18px;
+  border-radius: $radius-pill;
+  border: 1px solid $color-border;
+  white-space: nowrap;
+}

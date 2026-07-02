@@ -1,0 +1,39 @@
+@use '../../styles/variables' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.content {
+  padding: 8px 20px 0;
+}
+
+.reference {
+  font-size: $fs-xs;
+  color: $color-text-muted;
+  margin-bottom: 2px;
+}
+
+.orderNumber {
+  font-size: $fs-xl;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.destinations {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  padding: 4px 16px;
+}
+
+.message {
+  padding: 20px;
+  color: $color-text-secondary;
+  font-size: $fs-md;
+  text-align: center;
+}
