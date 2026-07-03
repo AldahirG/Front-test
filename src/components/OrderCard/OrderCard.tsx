@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
+import { useNow } from '../../hooks/useNow';
 import type { OrderSummary } from '../../types/order';
-import { formatDate, formatTime, shortAddress } from '../../utils/format';
+import { formatCountdown, formatDate, formatTime, shortAddress } from '../../utils/format';
 import { BoxIcon, EyeIcon, PinIcon, TruckIcon } from '../Icons/Icons';
 import styles from './OrderCard.module.scss';
 
@@ -16,6 +17,11 @@ const STATUS_DOT_COLOR: Record<string, string> = {
 export function OrderCard({ order }: OrderCardProps) {
   const navigate = useNavigate();
   const [pickup, dropoff] = order.destinations;
+
+  const needsPickup = order.status_class === 'blue-dot-bg';
+  const now = useNow(needsPickup);
+  const msUntilPickup = pickup ? pickup.start_date - now : 0;
+  const pickupReady = msUntilPickup <= 0;
 
   return (
     <article className={styles.group}>
@@ -66,13 +72,16 @@ export function OrderCard({ order }: OrderCardProps) {
         )}
 
         <div className={styles.actions}>
-          {order.is_today && (
-            <button className={styles.primaryButton}>Its time for pickup</button>
+          {needsPickup && (
+            <button
+              className={pickupReady ? styles.primaryButton : styles.countdownButton}
+              disabled={!pickupReady}
+              onClick={() => pickupReady && console.log('Navegar')}
+            >
+              {pickupReady ? 'Its time for pickup' : `Start pickup in ${formatCountdown(msUntilPickup)}`}
+            </button>
           )}
-          <button
-            className={order.is_today ? styles.secondaryButton : styles.primaryButton}
-            onClick={() => navigate(`/orders/${order._id}`)}
-          >
+          <button className={styles.primaryButton} onClick={() => navigate(`/orders/${order._id}`)}>
             Resume <EyeIcon size={15} />
           </button>
         </div>

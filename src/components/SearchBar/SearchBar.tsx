@@ -7,7 +7,7 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-export function SearchBar({ value, onChange, placeholder = 'Buscar' }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder = '' }: SearchBarProps) {
   return (
     <div className={styles.searchBar}>
       <SearchIcon className={styles.icon} />
@@ -16,6 +16,7 @@ export function SearchBar({ value, onChange, placeholder = 'Buscar' }: SearchBar
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        aria-label="Buscar"
       />
     </div>
   );

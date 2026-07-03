@@ -109,8 +109,20 @@
 }
 
 .actions {
-  @include flex(row, center, flex-end, 10px);
-  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 14px -16px -16px;
+
+
+  > *:first-child:not(:last-child) {
+    margin-right: auto;
+    border-top-left-radius: $radius-lg;
+  }
+  
+  > *:last-child {
+    border-top-right-radius: $radius-lg;
+  }
 }
 
 .primaryButton {
@@ -119,19 +131,20 @@
   color: $color-black;
   font-weight: 700;
   font-size: $fs-sm;
-  padding: 10px 18px;
+  padding: 16px 22px;
   border-radius: $radius-pill;
   white-space: nowrap;
 }
 
-.secondaryButton {
-  @include flex(row, center, center, 6px);
-  background: transparent;
-  color: $color-white;
-  font-weight: 700;
-  font-size: $fs-sm;
-  padding: 10px 18px;
+.countdownButton {
+  @include flex(row, center, center, 4px);
+  background: $color-surface-alt;
+  color: $color-text-secondary;
+  font-weight: 600;
+  font-size: $fs-xs;
+  padding: 16px 18px;
   border-radius: $radius-pill;
   border: 1px solid $color-border;
   white-space: nowrap;
+  cursor: not-allowed;
 }

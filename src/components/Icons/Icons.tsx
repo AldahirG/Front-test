@@ -60,13 +60,16 @@ export function TruckIcon({ size = 18, className }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
       <path
-        d="M3 7h10v8H3zM13 10h4l3 3v2h-7z"
+        d="M4 3v13.5a1.5 1.5 0 001.5 1.5H9"
         stroke="currentColor"
         strokeWidth={1.6}
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="7" cy="17" r="1.6" fill="currentColor" />
-      <circle cx="16.5" cy="17" r="1.6" fill="currentColor" />
+      <rect x="9" y="8" width="8" height="7.5" rx="0.6" stroke="currentColor" strokeWidth={1.6} />
+      <path d="M9 11.5h8" stroke="currentColor" strokeWidth={1.4} />
+      <circle cx="6.5" cy="19.5" r="1.6" stroke="currentColor" strokeWidth={1.4} />
+      <circle cx="14.5" cy="19.5" r="1.6" stroke="currentColor" strokeWidth={1.4} />
     </svg>
   );
 }
@@ -88,18 +91,15 @@ export function PinIcon({ size = 18, className }: IconProps) {
 export function BoxIcon({ size = 18, className }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+      <rect x="2" y="6" width="20" height="9" rx="1.2" stroke="currentColor" strokeWidth={1.6} />
       <path
-        d="M3 8l9-4 9 4-9 4-9-4z"
+        d="M6 6v9M10 6v9M14 6v9M18 6v9"
         stroke="currentColor"
-        strokeWidth={1.6}
-        strokeLinejoin="round"
+        strokeWidth={1.2}
+        strokeLinecap="round"
       />
-      <path
-        d="M3 8v8l9 4 9-4V8M12 12v8"
-        stroke="currentColor"
-        strokeWidth={1.6}
-        strokeLinejoin="round"
-      />
+      <circle cx="7" cy="17.5" r="1.5" stroke="currentColor" strokeWidth={1.4} />
+      <circle cx="17" cy="17.5" r="1.5" stroke="currentColor" strokeWidth={1.4} />
     </svg>
   );
 }

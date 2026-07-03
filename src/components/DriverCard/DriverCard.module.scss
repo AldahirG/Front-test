@@ -30,4 +30,10 @@
   padding: 15px;
   border-radius: $radius-pill;
   margin-top: 12px;
+
+  &:disabled {
+    background: $color-surface-alt;
+    color: $color-text-muted;
+    cursor: not-allowed;
+  }
 }

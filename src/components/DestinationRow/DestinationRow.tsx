@@ -6,6 +6,8 @@ interface DestinationRowProps {
   destination: OrderDestinationDetail;
   variant: 'pickup' | 'dropoff';
   label: string;
+  active?: boolean;
+  onClick?: () => void;
 }
 
 const STATUS_DOT: Record<string, string> = {
@@ -13,11 +15,15 @@ const STATUS_DOT: Record<string, string> = {
   'grey-dot-bg': styles.dotGrey,
 };
 
-export function DestinationRow({ destination, variant, label }: DestinationRowProps) {
+export function DestinationRow({ destination, variant, label, active, onClick }: DestinationRowProps) {
   const [city, ...rest] = destination.address.split(',');
 
   return (
-    <div className={styles.row}>
+    <button
+      type="button"
+      className={`${styles.row} ${active ? styles.rowActive : ''}`}
+      onClick={onClick}
+    >
       <span className={`${styles.icon} ${variant === 'dropoff' ? styles.iconMuted : ''}`}>
         {variant === 'pickup' ? <TruckIcon size={16} /> : <PinIcon size={16} />}
       </span>
@@ -32,6 +38,6 @@ export function DestinationRow({ destination, variant, label }: DestinationRowPr
         <span className={`${styles.dot} ${STATUS_DOT[destination.status_class] ?? ''}`} />
         {destination.status_string}
       </div>
-    </div>
+    </button>
   );
 }

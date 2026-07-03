@@ -14,8 +14,6 @@ export function getUpcomingOrders() {
   return request<OrdersUpcomingResponse>('/orders/upcoming');
 }
 
-// The mock endpoint always resolves to the same fixed order regardless of id,
-// it stands in for a future GET /orders/:id.
 export function getOrderDetail() {
   return request<OrderDetailResponse>('/orders');
 }

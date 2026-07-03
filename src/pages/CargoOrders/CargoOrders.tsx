@@ -13,14 +13,11 @@ const TABS: { key: OrderTab; label: string }[] = [
   { key: 'past', label: 'Past' },
 ];
 
-// The mock always returns the same fixed set of orders, so tabs are derived
-// from `status` (1 = assigned/upcoming, 3 = finished) plus how long ago the
-// order closed, to split "recently finished" from "older" ones.
 const RECENT_WINDOW_MS = 20 * 24 * 60 * 60 * 1000;
 
 function filterByTab(orders: OrderSummary[], tab: OrderTab): OrderSummary[] {
   const now = Date.now();
-  if (tab === 'upcoming') return orders.filter((o) => o.status === 1);
+  if (tab === 'upcoming') return orders;
   if (tab === 'completed') {
     return orders.filter((o) => o.status === 3 && now - o.end_date <= RECENT_WINDOW_MS);
   }
@@ -57,11 +54,7 @@ export function CargoOrders() {
     const byTab = filterByTab(orders, tab);
     if (!query.trim()) return byTab;
     const q = query.toLowerCase();
-    return byTab.filter(
-      (o) =>
-        o.order_number.toLowerCase().includes(q) ||
-        o.destinations.some((d) => d.address.toLowerCase().includes(q))
-    );
+    return byTab.filter((o) => o.order_number.toLowerCase().includes(q));
   }, [orders, tab, query]);
 
   return (

@@ -8,10 +8,15 @@ import type { OrderDetail } from '../../types/order';
 import { formatLongDate, formatTime } from '../../utils/format';
 import styles from './CargoDetails.module.scss';
 
+type Selection = 'pickup' | 'dropoff';
+
+const TRACKABLE_STATUS_THRESHOLD = 3;
+
 export function CargoDetails() {
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Selection>('pickup');
 
   useEffect(() => {
     let cancelled = false;
@@ -51,7 +56,9 @@ export function CargoDetails() {
   }
 
   const [pickup, dropoff] = order.destinations;
-  const steps = [...order.status_list.pickup, ...order.status_list.dropoff];
+  const activeDestination = selected === 'pickup' ? pickup : dropoff;
+  const steps = order.status_list[selected];
+  const canTrack = order.status >= TRACKABLE_STATUS_THRESHOLD;
 
   return (
     <div className={styles.page}>
@@ -62,27 +69,47 @@ export function CargoDetails() {
         <p className={styles.orderNumber}>Order #{order.order_number}</p>
 
         <div className={styles.destinations}>
-          {pickup && <DestinationRow destination={pickup} variant="pickup" label="Pickup" />}
-          {dropoff && <DestinationRow destination={dropoff} variant="dropoff" label="Dropoff" />}
+          {pickup && (
+            <DestinationRow
+              destination={pickup}
+              variant="pickup"
+              label="Pickup"
+              active={selected === 'pickup'}
+              onClick={() => setSelected('pickup')}
+            />
+          )}
+          {dropoff && (
+            <DestinationRow
+              destination={dropoff}
+              variant="dropoff"
+              label="Dropoff"
+              active={selected === 'dropoff'}
+              onClick={() => setSelected('dropoff')}
+            />
+          )}
         </div>
 
-        <DriverCard
-          driverName={order.driver.nickname}
-          driverThumbnail={order.driver.thumbnail}
-          time={formatTime(order.start_date)}
-          steps={steps}
-          onTrackOrder={() => {}}
-        />
+        {activeDestination && (
+          <>
+            <DriverCard
+              driverName={order.driver.nickname}
+              driverThumbnail={order.driver.thumbnail}
+              time={formatTime(activeDestination.startDate)}
+              steps={steps}
+              trackable={canTrack}
+              onTrackOrder={() => canTrack && console.log('Track Order')}
+            />
 
-        {pickup && (
-          <CollapsiblePanel title="Pickup Data">
-            <p>{pickup.address}</p>
-            <p>
-              {formatLongDate(pickup.startDate)} &middot; {formatTime(pickup.startDate)}
-            </p>
-            <p>{pickup.contact_info.telephone}</p>
-            <p>{pickup.contact_info.email}</p>
-          </CollapsiblePanel>
+            <CollapsiblePanel title={selected === 'pickup' ? 'Pickup Data' : 'Dropoff Data'}>
+              <p>{activeDestination.address}</p>
+              <p>
+                {formatLongDate(activeDestination.startDate)} &middot;{' '}
+                {formatTime(activeDestination.startDate)}
+              </p>
+              <p>{activeDestination.contact_info.telephone}</p>
+              <p>{activeDestination.contact_info.email}</p>
+            </CollapsiblePanel>
+          </>
         )}
       </div>
     </div>

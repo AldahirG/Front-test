@@ -8,10 +8,18 @@ interface DriverCardProps {
   driverThumbnail?: string | null;
   time: string;
   steps: StatusStep[];
+  trackable: boolean;
   onTrackOrder: () => void;
 }
 
-export function DriverCard({ driverName, driverThumbnail, time, steps, onTrackOrder }: DriverCardProps) {
+export function DriverCard({
+  driverName,
+  driverThumbnail,
+  time,
+  steps,
+  trackable,
+  onTrackOrder,
+}: DriverCardProps) {
   return (
     <div className={styles.card}>
       <div className={styles.avatarWrap}>
@@ -21,7 +29,11 @@ export function DriverCard({ driverName, driverThumbnail, time, steps, onTrackOr
 
       <StatusStepper steps={steps} />
 
-      <button className={styles.trackButton} onClick={onTrackOrder}>
+      <button
+        className={styles.trackButton}
+        disabled={!trackable}
+        onClick={onTrackOrder}
+      >
         Track Order
       </button>
     </div>
